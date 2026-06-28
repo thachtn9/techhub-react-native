@@ -3,7 +3,7 @@ import React from 'react';
 import { useColorScheme } from 'react-native';
 import { NavigationContainer, DarkTheme as NavigationDarkTheme, DefaultTheme as NavigationDefaultTheme } from '@react-navigation/native';
 import { Provider as PaperProvider, MD3LightTheme, MD3DarkTheme, adaptNavigationTheme } from 'react-native-paper';
-import DrawerNavigator from './src/navigation/DrawerNavigator';
+import TabNavigator from './src/navigation/TabNavigator';
 
 // Đồng bộ theme giữa Paper và Navigation
 const { LightTheme, DarkTheme } = adaptNavigationTheme({
@@ -11,23 +11,23 @@ const { LightTheme, DarkTheme } = adaptNavigationTheme({
   reactNavigationDark: NavigationDarkTheme,
 });
 
-// Tùy chỉnh màu Indigo
+// Tùy chỉnh màu Indigo. CHÚ Ý: Đặt MD3 Theme ở SAU để không bị đè font của Material Design 3.
 const CustomLightTheme = {
-  ...MD3LightTheme,
   ...LightTheme,
+  ...MD3LightTheme,
   colors: {
-    ...MD3LightTheme.colors,
     ...LightTheme.colors,
+    ...MD3LightTheme.colors,
     primary: '#3F51B5', // Indigo
   },
 };
 
 const CustomDarkTheme = {
-  ...MD3DarkTheme,
   ...DarkTheme,
+  ...MD3DarkTheme,
   colors: {
-    ...MD3DarkTheme.colors,
     ...DarkTheme.colors,
+    ...MD3DarkTheme.colors,
     primary: '#7986CB', // Light Indigo cho Dark Mode
   },
 };
@@ -39,7 +39,7 @@ export default function App() {
   return (
     <PaperProvider theme={theme}>
       <NavigationContainer theme={theme}>
-        <DrawerNavigator />
+        <TabNavigator />
       </NavigationContainer>
     </PaperProvider>
   );
