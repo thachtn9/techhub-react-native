@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
-import { Card, Text, Title } from 'react-native-paper';
+import { Card, Text, useTheme, Avatar } from 'react-native-paper';
 import { supabase } from '../services/supabase';
 
 export default function DashboardScreen() {
   const [stats, setStats] = useState({ users: 0, posts: 0, allInteractions: 0, todayInteractions: 0 });
   const [loading, setLoading] = useState(true);
+  const theme = useTheme();
 
   useEffect(() => {
     fetchStats();
@@ -25,21 +26,45 @@ export default function DashboardScreen() {
     }
   };
 
-  if (loading) return <View style={styles.center}><ActivityIndicator size="large" /></View>;
+  if (loading) {
+    return (
+      <View style={[styles.center, { backgroundColor: theme.colors.background }]}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
+      </View>
+    );
+  }
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <View style={styles.grid}>
-        <Card style={styles.card}><Card.Content><Title>Người dùng</Title><Text>{stats.users}</Text></Card.Content></Card>
-        <Card style={styles.card}><Card.Content><Title>Bài viết</Title><Text>{stats.posts}</Text></Card.Content></Card>
+        <Card style={styles.card} mode="elevated">
+          <Card.Title 
+            title="Người dùng" 
+            left={(props) => <Avatar.Icon {...props} icon="account-group" />} 
+          />
+          <Card.Content>
+            <Text variant="displaySmall" style={styles.valueText}>{stats.users}</Text>
+          </Card.Content>
+        </Card>
+        
+        <Card style={styles.card} mode="elevated">
+          <Card.Title 
+            title="Bài viết" 
+            left={(props) => <Avatar.Icon {...props} icon="file-document-multiple" />} 
+          />
+          <Card.Content>
+            <Text variant="displaySmall" style={styles.valueText}>{stats.posts}</Text>
+          </Card.Content>
+        </Card>
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 10 },
+  container: { flex: 1, padding: 12 },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  card: { width: '48%', marginBottom: 10 }
+  card: { width: '48%', marginBottom: 12 },
+  valueText: { fontWeight: 'bold', marginTop: 10 }
 });
